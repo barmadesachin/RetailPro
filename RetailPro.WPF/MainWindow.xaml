@@ -1,0 +1,102 @@
+﻿<Window x:Class="RetailPro.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:RetailPro.WPF.ViewModels"
+        xmlns:views="clr-namespace:RetailPro.WPF.Views.Dashboard"
+        xmlns:productViews="clr-namespace:RetailPro.WPF.Views.Products"
+        xmlns:customerViews="clr-namespace:RetailPro.WPF.Views.Customers"
+        xmlns:salesView="clr-namespace:RetailPro.WPF.Views.Sales"
+        xmlns:inventoryViews="clr-namespace:RetailPro.WPF.Views.Inventory"
+        Title="RetailPro"
+        Height="650"
+        Width="1100"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:ProductsViewModel}">
+            <productViews:ProductsView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:CustomersViewModel}">
+            <customerViews:CustomersView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:SalesViewModel}">
+            <salesView:SalesView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:InventoryViewModel}">
+            <inventoryViews:InventoryView/>
+        </DataTemplate>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Background="#1F3A5F"
+                Padding="20">
+
+            <TextBlock Text="RetailPro"
+                       Foreground="White"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+        </Border>
+
+        <!-- Body -->
+        <Grid Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <StackPanel Grid.Column="0"
+                        Background="#263B50">
+
+                <Button Content="Dashboard"
+                        Command="{Binding ShowDashboardCommand}"
+                        Margin="10"
+                        Height="40"/>
+
+                <Button Content="Products"
+                        Command="{Binding ShowProductsCommand}"
+                        Margin="10"
+                        Height="40"/>
+
+                <Button Content="Customers"
+                        Command="{Binding ShowCustomersCommand}"
+                        Margin="10"
+                        Height="40"/>
+
+                <Button Content="Sales"
+                        Command="{Binding ShowSalesCommand}"
+                        Margin="10"
+                        Height="40"/>
+
+                <Button Content="Inventory"
+                        Command="{Binding ShowInventoryCommand}"
+                        Margin="10"
+                        Height="40"/>
+
+            </StackPanel>
+
+            <!-- Main Content -->
+            <Grid Grid.Column="1" Background="#F2F4F7">
+                <ContentControl Content="{Binding CurrentViewModel}"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
